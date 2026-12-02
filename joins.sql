@@ -22,3 +22,9 @@ FROM Worker w
 LEFT JOIN Worker_Copy t
 ON w.WORKER_ID = t.WORKER_ID
 WHERE t.WORKER_ID IS NULL;
+
+
+SELECT w.WORKER_ID, w.FIRST_NAME													-- 38. Write SQL Query to fetch intesecting records of two tables. 
+FROM worker w 
+INNER JOIN worker_copy t 
+ON w.WORKER_ID = t.WORKER_ID;
