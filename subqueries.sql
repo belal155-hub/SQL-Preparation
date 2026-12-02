@@ -26,3 +26,37 @@ FROM (
     FROM Worker
 ) AS ranked_workers
 WHERE rn = 5;
+
+
+SELECT DISTINCT w1.SALARY
+FROM worker w1
+WHERE 4 = (
+	SELECT COUNT(DISTINCT w2.SALARY)
+    FROM worker w2
+    WHERE w2.SALARY > w1.SALARY
+);
+
+
+SELECT DISTINCT * 
+FROM worker
+WHERE SALARY IN (
+	SELECT SALARY
+    FROM worker
+    GROUP BY SALARY
+    HAVING COUNT(*) > 1
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
