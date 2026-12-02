@@ -37,7 +37,7 @@ WHERE 4 = (
 );
 
 
-SELECT DISTINCT * 
+SELECT DISTINCT * 														-- 35. Write SQL Query to fetch the list of employees with same salary. 
 FROM worker
 WHERE SALARY IN (
 	SELECT SALARY
@@ -45,6 +45,17 @@ WHERE SALARY IN (
     GROUP BY SALARY
     HAVING COUNT(*) > 1
 );
+
+
+SELECT*																	-- 36. Write SQL Query to list the employee with second highest salary. 																	
+FROM worker
+WHERE SALARY =(
+	SELECT DISTINCT SALARY
+    FROM worker
+    ORDER BY SALARY DESC
+    LIMIT 1, 1
+);
+
 
 
 
