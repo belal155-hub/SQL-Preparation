@@ -57,6 +57,15 @@ WHERE SALARY =(
 );
 
 
+SELECT * 																-- 37. Write SQL Query to display one row twice in the results from a table. 
+FROM worker
+WHERE WORKER_ID = 1
+
+UNION ALL
+
+SELECT *
+FROM worker
+WHERE WORKER_ID = 1;
 
 
 
