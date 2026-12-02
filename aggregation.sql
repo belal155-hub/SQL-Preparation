@@ -3,6 +3,19 @@ FROM worker
 GROUP BY DEPARTMENT
 HAVING COUNT(*) > 1;
 
+SELECT*																				-- 25 (II)
+FROM worker
+WHERE FIRST_NAME IN (
+	SELECT FIRST_NAME
+    FROM worker
+    GROUP BY FIRST_NAME
+    HAVING COUNT(*) > 1
+);
+
+SELECT FIRST_NAME, COUNT(*)															-- 25 (III)
+FROM worker
+GROUP BY FIRST_NAME
+HAVING COUNT(*) >1;
 
 SELECT*																				-- 26. Write SQL Query to show only odd rows from a table. 
 FROM worker
