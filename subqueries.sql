@@ -90,6 +90,22 @@ SELECT CEIL(COUNT(*) /2)																-- (ii) this is used in when we need 50%
 FROM worker;
 
 
+	SELECT *
+FROM worker
+WHERE DEPARTMENT IN (
+	SELECT DEPARTMENT
+    FROM worker
+    GROUP BY DEPARTMENT
+    HAVING COUNT(*) < 5
+);
+    
+    
+SELECT DEPARTMENT, COUNT(*)																-- 40. Write SQL Query to fetch departments with less than five people in them. 
+FROM worker
+GROUP BY DEPARTMENT
+HAVING COUNT(*) < 5;
+
+
 
 
 
