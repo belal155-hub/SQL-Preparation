@@ -68,7 +68,26 @@ FROM worker
 WHERE WORKER_ID = 1;
 
 
+SELECT *																			-- 39. Write SQL Query to fetch the first 50% of records from a table. 
+FROM (
+	SELECT*,
+		ROW_NUMBER() OVER (ORDER BY WORKER_ID ASC) AS rn
+	FROM worker
+)
+ AS workers_number
+WHERE rn <= 4;
 
+
+SELECT * 																				-- (i) from this query we get number when given row is in consecutive order like 1, 2, 3, 4, If Ids wehr 2, 5, 10, 3, it would not fetch half records
+FROM worker 
+WHERE WORKER_ID <= (
+	SELECT COUNT(WORKER_ID)/2 
+    FROM worker
+);
+
+
+SELECT CEIL(COUNT(*) /2)																-- (ii) this is used in when we need 50% number and given ids have odd number so we use CEIL() to round down and FLOOR() to round up
+FROM worker;
 
 
 
