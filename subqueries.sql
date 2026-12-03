@@ -128,6 +128,28 @@ WHERE WORKER_ID = (
     FROM Worker
 );
 
+SELECT *																				-- 44. Write SQL Query to fetch the last five records from a table. 										
+FROM worker
+ORDER BY WORKER_ID DESC
+LIMIT 5;
+
+
+SELECT DEPARTMENT, MAX(SALARY)															-- 45. Write SQL Query to show employees with highest salary in each department. 
+FROM worker
+GROUP BY DEPARTMENT;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
