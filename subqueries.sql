@@ -111,6 +111,25 @@ FROM worker
 GROUP BY DEPARTMENT;
 
 
+SELECT *																				-- 42. Write SQL Query to show last record from a table. 
+FROM worker
+ORDER BY WORKER_ID DESC
+LIMIT 1;
+
+SELECT * 																				-- 43. Write SQL Query to fetch the first row of a table
+FROM worker
+ORDER BY WORKER_ID ASC
+LIMIT 1;
+
+SELECT *																				-- (ii) given hint 
+FROM Worker
+WHERE WORKER_ID = (
+    SELECT MIN(WORKER_ID)
+    FROM Worker
+);
+
+
+
 
 
 
