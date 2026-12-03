@@ -106,6 +106,11 @@ GROUP BY DEPARTMENT
 HAVING COUNT(*) < 5;
 
 
+SELECT DEPARTMENT, COUNT(*)																-- 41. Write SQL Query to show all departments with the number of people in there. 
+FROM worker
+GROUP BY DEPARTMENT;
+
+
 
 
 
