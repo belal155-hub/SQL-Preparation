@@ -156,6 +156,32 @@ LIMIT 2, 1;
 
 
 
+SELECT * 																					-- 50. Write SQL Query to fetch workers with the highest salary. 
+FROM worker
+WHERE SALARY = (
+	SELECT MAX(SALARY)
+    FROM worker
+);
+
+
+SELECT *																						-- it gave all worker from highest to lowest. 
+FROM worker
+ORDER BY SALARY DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
