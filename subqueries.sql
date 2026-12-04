@@ -138,7 +138,10 @@ SELECT DEPARTMENT, MAX(SALARY)															-- 45. Write SQL Query to show empl
 FROM worker
 GROUP BY DEPARTMENT;
 
-
+SELECT DISTINCT SALARY																	-- 46. Write SQL Query to fetch top three max salaries from a table. 
+FROM worker
+ORDER BY SALARY DESC
+LIMIT 3;
 
 
 
