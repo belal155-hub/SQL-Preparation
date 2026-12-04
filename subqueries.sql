@@ -143,6 +143,11 @@ FROM worker
 ORDER BY SALARY DESC
 LIMIT 3;
 
+SELECT DISTINCT SALARY																	-- 47. Write SQL Query to fetch top three minimum salaries from a table. 
+FROM worker
+ORDER BY SALARY ASC
+LIMIT 3;
+
 
 
 
