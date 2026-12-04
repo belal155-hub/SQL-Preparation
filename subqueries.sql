@@ -149,6 +149,12 @@ ORDER BY SALARY ASC
 LIMIT 3;
 
 
+SELECT DISTINCT SALARY 																		-- 48. Write SQL Query to fetch the nth max salaries fromo a table. 
+FROM worker
+ORDER BY SALARY DESC
+LIMIT 2, 1;
+
+
 
 
 
